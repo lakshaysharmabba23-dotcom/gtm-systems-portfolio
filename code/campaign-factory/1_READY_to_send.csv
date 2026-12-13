@@ -1,0 +1,10 @@
+status,duplicate_flag,first_name,last_name,full_name,title,company_name,company_domain,linkedin_url,email,email_source,phone,phone_2,phone_source,campaign_folder
+,,Ava,Lindqvist,Ava Lindqvist,Head of Growth,Brightpath Analytics,brightpath.example,https://www.linkedin.com/in/ava-lindqvist-example,ava.lindqvist@brightpath.example,sample,,,,
+,,Noah,Okafor,Noah Okafor,VP Sales,Brightpath Analytics,brightpath.example,https://www.linkedin.com/in/noah-okafor-example,noah.okafor@brightpath.example,sample,,,,
+,,Isla,Moreau,Isla Moreau,Head of Partnerships,Northbeam Cloud,northbeam.example,https://www.linkedin.com/in/isla-moreau-example,isla.moreau@northbeam.example,sample,,,,
+,,Omar,Haddad,Omar Haddad,CEO,Northbeam Cloud,northbeam.example,https://www.linkedin.com/in/omar-haddad-example,omar.haddad@northbeam.example,sample,,,,
+,,Liam,Petrov,Liam Petrov,RevOps Lead,Tidewater Labs,tidewater.example,https://www.linkedin.com/in/liam-petrov-example,liam.petrov@tidewater.example,sample,,,,
+,,Mia,Castellano,Mia Castellano,Founder,Tidewater Labs,tidewater.example,https://www.linkedin.com/in/mia-castellano-example,mia.castellano@tidewater.example,sample,,,,
+,,Chloe,Tan,Chloe Tan,Sales Operations Manager,Fernwood Software,fernwood.example,https://www.linkedin.com/in/chloe-tan-example,chloe.tan@fernwood.example,sample,,,,
+,,Nina,Andersen,Nina Andersen,VP Marketing,Orchard Metrics,orchard.example,https://www.linkedin.com/in/nina-andersen-example,nina.andersen@orchard.example,sample,,,,
+,,Zara,Hoffman,Zara Hoffman,CMO,Quillstack,quillstack.example,https://www.linkedin.com/in/zara-hoffman-example,zara.hoffman@quillstack.example,sample,,,,

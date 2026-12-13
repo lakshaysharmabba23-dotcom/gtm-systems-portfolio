@@ -1,148 +1,63 @@
-# LinkedIn Content Intelligence Agent
+# GTM Systems Portfolio
 
-A research-grounded pipeline for writing LinkedIn posts. It is not a "type a topic, get a post" box.
+One place that lays out every GTM system I have built: what each one does, real numbers from the files, honest status, and a demo you can use right in the browser.
 
-It learns writing patterns from example posts, writes in a plain voice, checks its own draft, and makes a human approve every post. Nothing is ever published automatically.
+**Start at `index.html`** (or the live site once hosted). Open a system to see how it works and try it.
 
-![Post Studio](docs/screenshots/06-studio-generated.png)
+| # | System | What it does | Status |
+|---|---|---|---|
+| 01 | Buying Signal Engine | Finding companies | Built and tested, not deployed |
+| 02 | Waterfall Enrichment Engine | Contact enrichment | Built with sample providers |
+| 03 | Outbound Campaign Factory | Outbound writing | Working, sample data public |
+| 04 | LinkedIn Content Agent | Content | Working |
 
-> **Screenshots use demo mode.** Every record you see in them is fictional sample data and is labelled `[FICTIONAL]` or shown under a "Demo mode" banner. Demo mode makes no paid API calls and runs fully offline.
+## Not on this site, on purpose
+The Vyain website and the 8 GTM workflows plan are not shown. They are a brand site and a plan, not built systems.
 
-## What it does
+## Look and motion
+An editorial design of its own: warm paper, large serif type (Instrument Serif), mono labels, hairline rules and one blue. Motion: page curtain between pages, masked headline reveals, a signal line in the hero, a work index that previews each system on hover, scroll-driven marquee, count-up figures and smooth scrolling (Lenis and GSAP, both bundled in `assets/vendor/`). Reduced-motion settings switch the motion off.
 
+## What the demos are
+Each system page has a demo that runs in your browser with no server and no keys:
+- **Fact checker** (Content Agent): the real number-check and copied-text rules.
+- **Scoring** (Signal Engine): the real deterministic scoring, on six fictional companies.
+- **Waterfall** (Enrichment Engine): the real rules (ask only for what is missing, cheapest first, stop early, respect the cap) on fictional contacts and providers.
+- **Campaign anatomy** (Campaign Factory): the 8 files made per company and the contact-list clean-up, on fictional data.
+
+All sample data is fictional and labelled as such. Nothing here is a fake result: numbers on each page were counted from the files (tests, tables, campaigns, sources).
+
+## Why the other repositories are not copied in
+All four systems have a public repository with fictional sample data only. Keys and my real contact lists are not in any public repo.
+
+## Folder map
 ```
-creator posts  ->  pattern library  ->  voice profile
-        topic research (web + Hacker News, real source links)
-                          |
-        generate  ->  critique  ->  human edit + approve
-                          |
-        record published  ->  enter results  ->  analytics  ->  better pattern choice
+index.html              the overview
+systems/*.html          one page per system, with its demo
+case-studies/*.md       the same content as plain text, readable on GitHub
+assets/                 styles, fonts, images, demo scripts
+build.py                generates the pages from one data file
+docs/PLAN.md            how this portfolio is planned and what is next
+docs/REPO-NAMES.md      clearer names for the source repositories
 ```
 
-| Step | Screen | What happens |
-|---|---|---|
-| Patterns | `/patterns` | A library of reusable hooks, structures, storytelling styles and CTAs, with examples. |
-| Voice | `/voice` | A structured profile of a writing voice (tone, sentence length, formatting habits). |
-| Studio | `/studio` | Pick a topic, audience and length. It researches, writes, and critiques. You edit, then approve or reject. |
-| Drafts | `/drafts` | Every saved post, with status. Copy the text to post it yourself. |
-| Analytics | `/analytics` | You enter real results from LinkedIn. It shows what performs, with sample size and confidence. |
-
-### How a post is generated
-
-1. **Research.** A web search plus recent Hacker News threads, always keeping the real source URL. Bot-check pages are skipped.
-2. **Pattern.** One content pattern is chosen. Once a pattern has 3 or more of your recorded posts, the choice follows your own engagement. Before that, it follows how often example posts used it.
-3. **Models.** If you add example posts (see below), the three highest-engagement ones are shown to the model so it can learn hook, rhythm and structure. It is told not to copy them.
-4. **Copywriting rules.** A plain-language prompt: short words, concrete details, no AI-sounding phrases, line length that fits the idea, no source tags in the post.
-5. **Critique.** Deterministic checks (copying, cliches, unsupported numbers) plus a model review against named criteria. There is no single opaque score.
-6. **Human review.** You edit, approve or reject. Approving records the post as published. Approve is safe to click twice.
-
-## What is real and what is sample
-
-- **Real end to end:** the Studio flow and manual performance entry.
-- **Curated, not automatic:** the pattern library and the sample voice profile are loaded from data files (`src/lib/data/real-gtm-patterns.ts`). The model-based pattern extraction in `src/lib/patterns/extract.ts` exists, but nothing in the app triggers it yet.
-- **Voice sample:** the shipped voice profile comes from one sample post written for this project. The Voice screen labels it as a sample. Add your own writing to replace it.
-- **Example posts:** this public copy ships with 8 starter writing patterns and no third-party posts. To add your own, put creators and posts you have the right to use into `REAL_CREATORS` and `REAL_SOURCE_POSTS` in `src/lib/data/real-gtm-patterns.ts`. This app does not scrape LinkedIn.
-- **Metrics:** never fetched or estimated. Every number in Analytics is typed in by a person.
-
-## Make your own copy work in 5 minutes
-
-Nothing here is tied to anyone's account. You supply your own keys:
-
-| You need | Where to get it | Setting |
-|---|---|---|
-| A database | Free project at supabase.com. Run `supabase/migrations/0001_init.sql` (and `0002...`) in the SQL Editor. | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` |
-| An AI model | Any one of: Google AI Studio, NVIDIA build, OpenRouter, Anthropic, OpenAI, or your own Modal endpoint | `AI_PROVIDER` plus its key (see `.env.example`) |
-| Web research | A search provider (SerpAPI or Firecrawl) or your own search API | `RESEARCH_PROVIDER` plus its key |
-| Background jobs | Free project at trigger.dev | `TRIGGER_SECRET_KEY`, `TRIGGER_PROJECT_ID` |
-| A host | Vercel (free tier works) | Add the same settings as environment variables |
-
-Copy `.env.example` to `.env.local`, fill in what you have, and set `DEMO_MODE=false`. With no keys at all, `npm run dev` runs a full offline demo.
-
-## Run it
-
-### Demo mode (no keys, no database)
-
+## Edit it
+All text lives in `build.py` (the `SYSTEMS` list). Change the text, then run:
 ```bash
-npm install
-npm run dev
+python3 build.py
 ```
+No packages needed. To preview locally: `python3 -m http.server 8000` and open http://localhost:8000.
 
-Open http://localhost:3000. With `DEMO_MODE` unset, development runs in demo mode: mock research, a mock model, and an in-memory store with labelled fictional data.
+## Host it free (GitHub Pages)
+1. Repo **Settings**, then **Pages**.
+2. Source: **Deploy from a branch**, branch **main**, folder **/ (root)**, then Save.
+3. After about a minute the site is at `https://<your-username>.github.io/<repo-name>/`.
 
-### Real mode
+## Add a new system
+Add one block to `SYSTEMS` in `build.py` (copy an existing one), run `python3 build.py`, commit. If it has a demo, add a small script in `assets/demos/` and register it in `build.py`.
 
-1. Copy `.env.example` to `.env.local` and set `DEMO_MODE=false`.
-2. **Database (Supabase):** create a project, enable the `vector` extension, then run `supabase/migrations/0001_init.sql` in the SQL Editor. Also run `0002_security_and_integrity.sql` (recommended): it turns on Row Level Security and prevents duplicate records.
-3. **Model:** set `AI_PROVIDER` and its key. Supported: `google`, `modal` (your own endpoint), `nvidia`, `openrouter`, `anthropic`, `openai`. With `AI_PROVIDER=modal` and an `NVIDIA_API_KEY`, NVIDIA is used as a backup.
-4. **Research:** `RESEARCH_PROVIDER` (`seo-pipeline`, `serpapi` or `firecrawl`) and its settings.
-5. **Background jobs:** generation runs as a Trigger.dev job so it can take minutes. Set `TRIGGER_SECRET_KEY` and `TRIGGER_PROJECT_ID`. The job needs its own copy of the model, database and `DEMO_MODE` variables in the Trigger.dev dashboard (Production). A GitHub Action (`.github/workflows/trigger-deploy.yml`) deploys the job on every change under `src/`; it needs a `TRIGGER_ACCESS_TOKEN` repository secret.
-6. **Password (optional):** set `APP_PASSWORD` and the whole app asks for it (browser login box, any username). Left empty, the app is open. That is fine for a sample-data demo, but anyone with the link can then run the model, so set it before sharing a link that has real keys behind it.
-7. **Starter data:** with `SEED_ADMIN_TOKEN` set, call `/api/admin/seed-real-patterns` and `/api/admin/seed-real-voice` once (add `?token=...`) to load the 8 starter patterns and the sample voice. `/api/admin/env-check` and `/api/admin/data-check` report what the server can see, without showing secrets.
+## How this repository is organised
+One public repository holds everything that is safe to show.
 
-## Commands
-
-```bash
-npm run dev         # development server
-npm run build       # production build
-npm start           # serve the production build
-npm test            # Vitest suite
-npm run typecheck   # tsc --noEmit
-npm run lint        # ESLint
-```
-
-## Stack
-
-Next.js 14 (App Router) · TypeScript · Tailwind · Supabase Postgres · Trigger.dev v4 · Zod · Vitest. Models are behind one interface (`AIProvider`) so a vendor can be swapped without touching the pipeline. Structured output is validated with Zod and retried once with the error fed back.
-
-## Project structure
-
-```
-src/
-  app/                 pages (dashboard, patterns, voice, studio, drafts, analytics) + API routes
-  middleware.ts        password gate for pages and API
-  lib/
-    ai/                provider interface, vendors, fallback chain, structured-output validation
-    research/          search + scrape providers, Hacker News, orchestration
-    generation/        context, generator (copywriting prompt), pipeline, pattern selection
-    critic/            deterministic checks + model review
-    performance/       engagement math and per-pattern aggregation
-    data/              repository (Supabase or in-memory demo store), seed data, draft rules
-    security/          password check, rate limit, public-URL checks
-  trigger/             Trigger.dev background job(s)
-supabase/migrations/   schema + security/integrity migration
-tests/                 unit tests (96)
-docs/                  per-layer docs, audit, demo walkthrough, screenshots
-```
-
-## Security notes
-
-- Optional password gate (`APP_PASSWORD`) on every page and API route; rate limit on the paid routes (10 per 10 minutes per caller; per server instance, so best-effort on serverless). **With no password set, the app is open.**
-- Row Level Security and duplicate protection come from migration `0002`, which is recommended but optional for a demo. If you have not run it, the public Supabase key can read and write the tables. The server uses the service-role key, which bypasses RLS.
-- `sourceUrls` accepts only public http(s) addresses. Redirects, timeouts and size are checked on direct fetches. A public domain that secretly points to a private address is not caught.
-- Admin routes always need `SEED_ADMIN_TOKEN` (and the app password too, if one is set).
-- No secrets are stored in the repository.
-
-## Known limitations
-
-See [`docs/audit.md`](docs/audit.md) for the full list. The main ones that remain:
-
-- Pattern extraction from new posts is manual for now.
-- Research quality depends on the search provider. Some pages are thin, and Hacker News items add little detail.
-- The voice profile needs your own writing to be meaningful.
-- A model critic can still miss claims that are not numbers.
-- Rate limiting and URL checks have the limits described above.
-
-## Documentation
-
-- [`docs/demo-walkthrough.md`](docs/demo-walkthrough.md) - a 3 to 5 minute walkthrough script
-- [`docs/audit.md`](docs/audit.md) - engineering audit of the system
-- [`docs/architecture.md`](docs/architecture.md), [`docs/research-system.md`](docs/research-system.md), [`docs/pattern-library.md`](docs/pattern-library.md), [`docs/voice-model.md`](docs/voice-model.md), [`docs/generation.md`](docs/generation.md), [`docs/feedback-loop.md`](docs/feedback-loop.md) - deeper notes per layer (written earlier; where they differ from this README, this README is current)
-
-## Screenshots
-
-| | |
-|---|---|
-| ![Dashboard](docs/screenshots/01-dashboard.png) Dashboard | ![Drafts](docs/screenshots/02-drafts.png) Drafts |
-| ![Patterns](docs/screenshots/03-patterns.png) Patterns | ![Voice](docs/screenshots/04-voice.png) Voice |
-| ![Studio before](docs/screenshots/05-studio-empty.png) Studio, before generating | ![Approved](docs/screenshots/07-studio-approved.png) After approval |
-| ![Analytics](docs/screenshots/08-analytics.png) Analytics | ![Dark](docs/screenshots/09-dashboard-dark.png) Dark theme |
+- The portfolio site is at the top level (`index.html`, `systems/`, `assets/`, `case-studies/`).
+- The code of each system is in `code/`: `content-agent`, `signal-engine`, `waterfall-engine`, `campaign-factory`.
+- These are public editions. They use sample data and placeholders only. My working copies, with real keys and real contact lists, are in private repositories.

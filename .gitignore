@@ -1,11 +1,1 @@
-node_modules
-.next
-out
-dist
-.env
-.env.local
-.env*.local
-*.tsbuildinfo
-.DS_Store
-coverage
-.trigger
+dist-artifact/
