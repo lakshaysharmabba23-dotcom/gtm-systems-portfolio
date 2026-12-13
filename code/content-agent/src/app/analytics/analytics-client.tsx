@@ -1,5 +1,6 @@
 "use client";
 
+import { withBase } from "@/lib/base-path";
 import { useMemo, useState } from "react";
 import type { PatternPerformanceRow } from "@/lib/types/schemas";
 import type { PatternWithStats } from "@/lib/data/repository";
@@ -50,7 +51,7 @@ export function AnalyticsClient({ published, performance: initialPerformance, pa
         profile_views: form.profile_views ? Number(form.profile_views) : null,
         clicks: form.clicks ? Number(form.clicks) : null
       };
-      const res = await fetch("/api/performance", {
+      const res = await fetch(withBase("/api/performance"), {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify(body)

@@ -1,5 +1,6 @@
 "use client";
 
+import { withBase } from "@/lib/base-path";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Spinner } from "@/components/Spinner";
@@ -18,7 +19,7 @@ export function QuickIngestBar() {
     setLoading(true);
     setMessage({ tone: "info", text: `Checking public sources for ${companies.length === 1 ? companies[0] : `${companies.length} companies`}…` });
     try {
-      const res = await fetch("/api/pipeline", {
+      const res = await fetch(withBase("/api/pipeline"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ targetCompanies: companies, maxCompanies: 10 }),

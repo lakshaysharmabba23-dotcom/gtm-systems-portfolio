@@ -1,5 +1,6 @@
 "use client";
 
+import { withBase } from "@/lib/base-path";
 import { useState } from "react";
 import type { ICPDraft, ICPResearchSource } from "@/lib/icp-research";
 import { Spinner } from "@/components/Spinner";
@@ -41,7 +42,7 @@ export default function ResearchPanel() {
     setError(null);
     setSummary(null);
     try {
-      const res = await fetch("/api/icp-research", {
+      const res = await fetch(withBase("/api/icp-research"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ company_name: companyName.trim() }),

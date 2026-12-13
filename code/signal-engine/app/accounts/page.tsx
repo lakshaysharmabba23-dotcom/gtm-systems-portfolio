@@ -1,3 +1,4 @@
+import { withBase } from "@/lib/base-path";
 import Link from "next/link";
 import { getAccounts } from "@/lib/data-access";
 import { isAdmin } from "@/lib/auth-server";
@@ -61,7 +62,7 @@ export default async function AccountsPage({ searchParams }: { searchParams: Pro
               ))}
             </div>
             <div className="flex items-center gap-4">
-            <a href="/api/export" className="link whitespace-nowrap text-sm text-muted">
+            <a href={withBase("/api/export")} className="link whitespace-nowrap text-sm text-muted">
               Export CSV
             </a>
             <form action="/accounts" className="sm:w-64">

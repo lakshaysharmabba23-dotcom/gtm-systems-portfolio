@@ -1,5 +1,6 @@
 "use client";
 
+import { withBase } from "@/lib/base-path";
 import { useState } from "react";
 import type { VoiceProfile } from "@/lib/types/schemas";
 import type { VoiceExampleRecord } from "@/lib/data/memory-store";
@@ -46,7 +47,7 @@ export function VoiceLab({
     setError(null);
     setDone(null);
     try {
-      const res = await fetch("/api/voice/analyze", {
+      const res = await fetch(withBase("/api/voice/analyze"), {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ samples: samples.map((content) => ({ content, source: "voice-lab-ui" })) })

@@ -1,5 +1,6 @@
 "use client";
 
+import { withBase } from "@/lib/base-path";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Spinner } from "@/components/Spinner";
@@ -14,7 +15,7 @@ export function RunPipelineButton() {
     setLoading(true);
     setFeedback(null);
     try {
-      const res = await fetch("/api/pipeline", {
+      const res = await fetch(withBase("/api/pipeline"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ maxCompanies: 25 }),

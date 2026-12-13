@@ -9,7 +9,9 @@ export async function middleware(req: NextRequest) {
   if (req.nextUrl.pathname.startsWith("/api/")) {
     return NextResponse.json({ error: "Sign in as the owner to do this." }, { status: 401 });
   }
-  const login = new URL("/login", req.url);
+  const login = req.nextUrl.clone(); // keeps the base path
+  login.pathname = "/login";
+  login.search = "";
   login.searchParams.set("next", req.nextUrl.pathname);
   return NextResponse.redirect(login);
 }

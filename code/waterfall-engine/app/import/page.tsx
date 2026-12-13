@@ -1,5 +1,6 @@
 "use client";
 
+import { withBase } from "@/lib/base-path";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -76,7 +77,7 @@ export default function ImportPage() {
 
   const loadSampleDataset = async () => {
     try {
-      const res = await fetch("/sample-contacts.csv");
+      const res = await fetch(withBase("/sample-contacts.csv"));
       if (res.ok) {
         const text = await res.text();
         processCsvText(text);
@@ -157,7 +158,7 @@ Sophia Kowalski, Apexscale Labs, apexscale.dev`;
         max_cost_per_contact: parseFloat(maxCostPerContact) || 0.10,
       };
 
-      const res = await fetch("/api/runs", {
+      const res = await fetch(withBase("/api/runs"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),

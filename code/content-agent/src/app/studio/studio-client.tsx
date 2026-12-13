@@ -1,5 +1,6 @@
 "use client";
 
+import { withBase } from "@/lib/base-path";
 import Link from "next/link";
 import { useState } from "react";
 import type { PatternWithStats } from "@/lib/data/repository";
@@ -85,7 +86,7 @@ export function StudioClient({ patterns, demoMode }: { patterns: PatternWithStat
 
   /** DEMO_MODE only: mock providers respond in milliseconds, so a single request round trip is safe. */
   async function generateSync() {
-    const res = await fetch("/api/studio/generate", {
+    const res = await fetch(withBase("/api/studio/generate"), {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify(requestBody)
@@ -104,7 +105,7 @@ export function StudioClient({ patterns, demoMode }: { patterns: PatternWithStat
    */
   async function generateViaBackgroundJob() {
     setProgress("Starting background generation job...");
-    const startRes = await fetch("/api/studio/generate-async", {
+    const startRes = await fetch(withBase("/api/studio/generate-async"), {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify(requestBody)
@@ -118,7 +119,7 @@ export function StudioClient({ patterns, demoMode }: { patterns: PatternWithStat
     const deadline = Date.now() + MAX_ASYNC_WAIT_MS;
     while (Date.now() < deadline) {
       await sleep(POLL_INTERVAL_MS);
-      const statusRes = await fetch(`/api/studio/generate-async/${runId}`);
+      const statusRes = await fetch(withBase(`/api/studio/generate-async/${runId}`));
       const statusData = await parseJsonResponse(statusRes);
       if (!statusRes.ok || statusData.error) {
         throw new Error(statusData.error ?? "Generation failed.");
@@ -156,7 +157,7 @@ export function StudioClient({ patterns, demoMode }: { patterns: PatternWithStat
   /** Does the actual save PATCH, with no actionLoading guard - callable from both saveEdit() and approve(). */
   async function saveEditRequest() {
     if (!result) return;
-    const res = await fetch(`/api/drafts/${result.draft.id}`, {
+    const res = await fetch(withBase(`/api/drafts/${result.draft.id}`), {
       method: "PATCH",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ content })
@@ -206,7 +207,7 @@ export function StudioClient({ patterns, demoMode }: { patterns: PatternWithStat
     setActionMessage(null);
     try {
       await saveEditRequest();
-      const res = await fetch(`/api/drafts/${result.draft.id}/approve`, { method: "POST" });
+      const res = await fetch(withBase(`/api/drafts/${result.draft.id}/approve`), { method: "POST" });
       const data = await parseJsonResponse(res);
       if (!res.ok) {
         setMessageOk(false);
@@ -231,7 +232,7 @@ export function StudioClient({ patterns, demoMode }: { patterns: PatternWithStat
     setActionLoading("reject");
     setActionMessage(null);
     try {
-      const res = await fetch(`/api/drafts/${result.draft.id}/reject`, { method: "POST" });
+      const res = await fetch(withBase(`/api/drafts/${result.draft.id}/reject`), { method: "POST" });
       if (!res.ok) {
         const data = await parseJsonResponse(res);
         setMessageOk(false);

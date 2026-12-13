@@ -1,5 +1,6 @@
 "use client";
 
+import { withBase } from "@/lib/base-path";
 import { useState, useEffect } from "react";
 import {
   Sliders,
@@ -29,7 +30,7 @@ export default function PoliciesPage() {
   const [simResult, setSimResult] = useState<any>(null);
 
   useEffect(() => {
-    fetch("/api/policies")
+    fetch(withBase("/api/policies"))
       .then((res) => res.json())
       .then((data) => {
         if (data.policies && data.policies.length > 0) {
@@ -45,7 +46,7 @@ export default function PoliciesPage() {
     setSimResult(null);
 
     try {
-      const res = await fetch("/api/simulate", {
+      const res = await fetch(withBase("/api/simulate"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
