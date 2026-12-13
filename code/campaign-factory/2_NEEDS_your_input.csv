@@ -1,0 +1,4 @@
+needs_action,status,duplicate_flag,first_name,last_name,full_name,title,company_name,company_domain,linkedin_url,email,email_source,phone,phone_2,phone_source,campaign_folder
+NO EMAIL FOUND - Enrich and Prospeo both missed. Needs a manual look or another source.,,,Lucas,Meyer,Lucas Meyer,Founder,Fernwood Software,fernwood.example,https://www.linkedin.com/in/lucas-meyer-example,,,,,,
+NO EMAIL FOUND - Enrich and Prospeo both missed. Needs a manual look or another source.,,,Felix,Rossi,Felix Rossi,Account Executive,Orchard Metrics,orchard.example,https://www.linkedin.com/in/felix-rossi-example,,,,,,
+NO EMAIL FOUND - Enrich and Prospeo both missed. Needs a manual look or another source.,,,Ethan,Brooks,Ethan Brooks,Director of Demand Gen,Quillstack,quillstack.example,https://www.linkedin.com/in/ethan-brooks-example,,,,,,

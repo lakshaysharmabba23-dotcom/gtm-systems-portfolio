@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+*.bak
+*.bak2
+.Outreach_Master.*
+.DS_Store
+*/.DS_Store
+__pycache__/
+*.pyc
+*.swp
+*~

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "portfolio": {
+      "root": "."
+    },
+    "content-agent": {
+      "root": "code/content-agent",
+      "framework": "nextjs"
+    },
+    "signal-engine": {
+      "root": "code/signal-engine",
+      "framework": "nextjs"
+    },
+    "waterfall-engine": {
+      "root": "code/waterfall-engine",
+      "framework": "nextjs"
+    }
+  },
+  "rewrites": [
+    { "source": "/demo/content-agent/(.*)", "destination": { "service": "content-agent" } },
+    { "source": "/demo/content-agent", "destination": { "service": "content-agent" } },
+    { "source": "/demo/signal-engine/(.*)", "destination": { "service": "signal-engine" } },
+    { "source": "/demo/signal-engine", "destination": { "service": "signal-engine" } },
+    { "source": "/demo/waterfall-engine/(.*)", "destination": { "service": "waterfall-engine" } },
+    { "source": "/demo/waterfall-engine", "destination": { "service": "waterfall-engine" } },
+    { "source": "/(.*)", "destination": { "service": "portfolio" } }
+  ]
+}
